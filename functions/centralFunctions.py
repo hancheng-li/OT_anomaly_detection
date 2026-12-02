@@ -440,7 +440,7 @@ def parallel_OT_non_square(event_set1, event_set2, OTSCHEME, COSTSCHEME, kwargs=
 
 # #### `event_to_ensemble_dist()`
 
-def event_to_ensemble_dist(wXY, EVENT_TO_ENSEMBLE_TYPE, AXIS=0):
+def event_to_ensemble_dist(wXY, EVENT_TO_ENSEMBLE_TYPE, AXIS=0, quantiles=None):
     """
     Calculate the event to ensemble distance.
     wXY should be an NxN matrix where wXY[i,j] is the OT distance between X[i] and Y[j]
@@ -452,6 +452,9 @@ def event_to_ensemble_dist(wXY, EVENT_TO_ENSEMBLE_TYPE, AXIS=0):
         return np.min(wXY, axis=AXIS)
     elif EVENT_TO_ENSEMBLE_TYPE=='MEAN':
         return np.mean(wXY, axis=AXIS)
+    elif EVENT_TO_ENSEMBLE_TYPE=='QMIN':
+        assert quantiles is not None, 'ERROR: Please specify quantiles to calculate (array-like object)'
+        return np.quantile(wXY, quantiles, axis=AXIS, method='median_unbiased') # shape=(number of quantiles, number of Y events)
     else:
         print("ERROR: Invalid EVENT_TO_ENSEMBLE_TYPE ",EVENT_TO_ENSEMBLE_TYPE)
         return 0
