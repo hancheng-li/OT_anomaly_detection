@@ -1,0 +1,50 @@
+% Hand-maintained table (not auto-generated): baseline-method performance.
+% Values transcribed from the previous +/- version of this table; the two
+% right-hand columns are quoted from Ref. [Dillon:2023zac].
+% Convention matches ot_anomaly_detection_table.tex and kNNOT_classification_table.tex:
+% mean(error), with the error in units of the last quoted digit of the mean.
+\begin{table}[ht]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c c c|c|c|c|c c|c|}
+    && & \multicolumn{3}{c|}{Common Baselines} && \multicolumn{2}{c|}{Recent Results from Ref.~\cite{Dillon:2023zac}} \\
+    && & Total $p_{\rm T}$ & ${\rm MET}$ & Total Multiplicity && AE-Raw & AnomCLR+ \\
+    %
+    \hline
+    \multirow{4}{4em}{AUC}
+       && $A$     & 0.741(11) & 0.369(14) & \textbf{0.891(6)} && 0.885(2) & \textbf{0.909(3)} \\
+       && $h^0$   & 0.708(9)  & 0.598(15) & \textbf{0.738(9)} && 0.755(2) & \textbf{0.776(2)} \\
+       && $h^\pm$ & \textbf{0.926(4)} & 0.837(9) & 0.878(5)     && 0.900(4) & \textbf{0.930(1)} \\
+       && $LQ$    & 0.842(7)  & 0.561(11) & \textbf{0.875(7)} && 0.856(2) & \textbf{0.880(1)} \\
+    \hline
+    \multirow{4}{4em}{$\epsilon_b^{-1}$ $(\epsilon_s = 0.3)$}
+       && $A$     & 13.3(15)  & 2.01(11)  & \textbf{82.2(171)} && 47(2)     & \textbf{139(20)} \\
+       && $h^0$   & \textbf{20.0(37)} & 8.26(108) & 13.6(14)   && 14.9(7)   & \textbf{23(1)} \\
+       && $h^\pm$ & 88.3(171) & \textbf{389(335)} & 46.9(58)   && 60(10)    & \textbf{171(7)} \\
+       && $LQ$    & 19.9(13)  & 4.78(38)  & \textbf{38.1(52)}  && 24.4(60)  & \textbf{39(1)} \\
+    \hline
+    \multirow{4}{4em}{SI $(\epsilon_s = 0.3)$}
+       && $A$     & 1.09(6)   & 0.425(11) & \textbf{2.69(27)} && 2.05(5)   & \textbf{3.5(2)} \\
+       && $h^0$   & \textbf{1.33(12)} & 0.860(55) & 1.10(6)   && 1.16(3)   & \textbf{1.44(3)} \\
+       && $h^\pm$ & \textbf{2.79(27)} & 5.28(221) & 2.04(12)  && 2.3(2)    & \textbf{3.9(1)} \\
+       && $LQ$    & 1.33(4)   & 0.655(26) & \textbf{1.84(12)} && 1.48(2)   & \textbf{1.88(2)} \\
+    \hline
+    \multirow{4}{4em}{Max F1 $(\epsilon_s)$}
+       && $A$     & 0.714(3) $(\epsilon_s = 0.86)$ & 0.667(0) $(\epsilon_s = 1.00)$ & \textbf{0.825(7)} $(\epsilon_s = 0.83)$ && - & - \\
+       && $h^0$   & 0.671(8) $(\epsilon_s = 0.77)$ & 0.667(0) $(\epsilon_s = 1.00)$ & \textbf{0.721(3)} $(\epsilon_s = 0.91)$ && - & - \\
+       && $h^\pm$ & \textbf{0.864(4)} $(\epsilon_s = 0.89)$ & 0.754(7) $(\epsilon_s = 0.76)$ & 0.806(7) $(\epsilon_s = 0.91)$ && - & - \\
+       && $LQ$    & \textbf{0.864(4)} $(\epsilon_s = 0.89)$ & 0.667(0) $(\epsilon_s = 1.00)$ & 0.812(8) $(\epsilon_s = 0.93)$ && - & - \\
+    \hline
+    \multirow{4}{4em}{Max SI $(\epsilon_s)$}
+       && $A$     & 1.20(4) $(\epsilon_s = 0.68)$  & 1.00(0) $(\epsilon_s = 1.00)$ & \textbf{2.76(17)} $(\epsilon_s = 0.42)$ && - & - \\
+       && $h^0$   & \textbf{1.40(23)} $(\epsilon_s = 0.20)$ & 1.05(14) $(\epsilon_s = 0.20)$ & 1.17(3) $(\epsilon_s = 0.72)$ && - & - \\
+       && $h^\pm$ & 3.13(64) $(\epsilon_s = 0.20)$ & \textbf{8.16(700)} $(\epsilon_s = 0.22)$ & 2.09(10) $(\epsilon_s = 0.54)$ && - & - \\
+       && $LQ$    & 1.61(6) $(\epsilon_s = 0.65)$  & 1.00(0) $(\epsilon_s = 1.00)$ & \textbf{1.95(7)} $(\epsilon_s = 0.51)$  && - & - \\
+    \hline
+    \end{tabular}}
+    \caption{
+    Performance of the baseline methods for each signal dataset. The performance metrics considered are the area under the ROC curve (AUC), the inverse background efficiency ($\epsilon_b^{-1}$), and the significance improvement (SI), where the latter two are reported at a signal efficiency of $\epsilon_s = 0.3$. We also report the maximum F1 and SI values together with the signal efficiency at which each maximum occurs, taken over the range $\epsilon_s \in [0.2, 1]$. The lower threshold $\epsilon_s = 0.2$ is imposed when locating the maximum SI because the SI curve becomes unstable at low signal efficiencies. Each entry is quoted as mean(error), where the digits in parentheses give the standard deviation in units of the last digit of the mean, so that $0.741(11)$ denotes $0.741 \pm 0.011$ and $139(20)$ denotes $139 \pm 20$. Bold entries mark the best-performing method within each group, and a dash indicates a quantity not reported in Ref.~\cite{Dillon:2023zac}.
+    We only consider baseline methods which do not make reference to the identities of particles (e.g.\ lepton multiplicity). Even though these methods are standard~\cite{Mikuni:2021nwn}, comparison to such quantities would be misleading since the OT methods employed do not currently have access to particle identity information. For comparison, we also include the results from a recent work studying the performance of various autoencoder methods on this dataset~\cite{Dillon:2023zac}.
+    }
+    \label{tab:baseline_performance}
+\end{table}

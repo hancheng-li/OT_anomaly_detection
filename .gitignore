@@ -1,9 +1,11 @@
 # data files
+/data/
 *.h5
 *.npy
 
 # python cache
 *.pyc
+__pycache__/
 
 # .DS_Store files
 .DS_Store
@@ -11,3 +13,9 @@
 # python checkpoints
 */.ipynb_checkpoints/*.ipynb
 .ipynb_checkpoints
+
+# local-only files
+/tmp/
+/testing/
+/AGENTS.md
+/WORKSPACE_SUMMARY.md

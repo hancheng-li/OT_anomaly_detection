@@ -55,7 +55,7 @@ The ```experiments/OT_ML/``` folder considers all methods which combine OT dista
 
 - ```OT_kNN_classification/```: This folder contains notebooks which perform various classification analyses.  Both pair-wise 2D and 3D OT distances between each signal type and background data are considered. This is a supervised classification analysis.
 
-- ```OT_oneClassSVM/```: This contains the notebook ```OneClassSVM_3D.ipynb``` which uses the pair-wise 3D OT distances between different background events to train a oneClassSVM. This is an unsupervised approach.
+- ```OT_oneClassSVM/```: This contains the scripts ```OneClassSVM_3D.py``` and ```OneClassSVM_3D_chord.py``` which use the pair-wise OT distances (3D and 3D chord ground spaces) between different background events to train a oneClassSVM. This is an unsupervised approach.
 
 
 The notebook ```resultsForPaper_OT+ML.ipynb``` summarizes the results of all OT_ML methods and generates the numbers for the tables in the paper. 
